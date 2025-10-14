@@ -35,9 +35,17 @@ class Build(build_ext):
             extdir = os.path.abspath(os.path.dirname(self.get_ext_fullpath(ext.name)))
             info = get_paths()
             include_path = info['include']
+            python_lib = get_config_var('LIBDIR')
+            python_include = include_path
+            
+            # Add Python executable path for CMake
+            python_executable = sys.executable
+            
             cmake_args = ['-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=' + extdir,
-                          '-DPYTHON_LIBRARY=' + get_config_var('LIBDIR'),
-                          '-DPYTHON_INCLUDE_PATH=' + include_path]
+                          '-DPYTHON_LIBRARY=' + python_lib,
+                          '-DPYTHON_INCLUDE_PATH=' + python_include,
+                          '-DPYTHON_INCLUDE_DIR=' + python_include,
+                          '-DPython_EXECUTABLE=' + python_executable]
 
             cfg = 'Debug' if self.debug else 'Release'
             build_args = ['--config', cfg]
